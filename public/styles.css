@@ -39,9 +39,7 @@ body::before {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(239, 233, 223, 0.9) 68%, #efe9df),
     radial-gradient(circle at 78% 20%, rgba(255, 138, 42, 0.24), transparent 240px),
-    url("assets/sky-bg.png") center top / cover fixed;
-  filter: blur(18px);
-  transform: scale(1.03);
+    url("assets/sky-bg.jpg") center top / cover;
   content: "";
   pointer-events: none;
 }
