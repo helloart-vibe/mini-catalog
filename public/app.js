@@ -3,6 +3,7 @@ const state = {
   query: "",
   series: "",
   updatedAt: null,
+  staticMode: false,
 };
 
 const refs = {
@@ -84,6 +85,24 @@ function renderStats(houses) {
   refs.updated.textContent = formatDate(state.updatedAt);
 }
 
+async function fetchJson(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+  return response.json();
+}
+
+async function loadData() {
+  try {
+    const data = await fetchJson("api/houses");
+    return { data, staticMode: false };
+  } catch {
+    const data = await fetchJson("data/houses.json");
+    return { data, staticMode: true };
+  }
+}
+
 function formatCharacteristic(item) {
   const [label, ...valueParts] = String(item).split(":");
   const value = valueParts.join(":").trim();
@@ -154,11 +173,14 @@ function render() {
 
 async function loadHouses() {
   refs.status.textContent = "Загрузка данных...";
-  const response = await fetch("/api/houses");
-  const data = await response.json();
+  const { data, staticMode } = await loadData();
+  state.staticMode = staticMode;
   state.houses = data.houses || [];
   state.updatedAt = data.updatedAt;
-  refs.status.textContent = data.refresh?.running
+  refs.refresh.hidden = staticMode;
+  refs.status.textContent = staticMode
+    ? `Загружено: ${state.houses.length} серий.`
+    : data.refresh?.running
     ? "Парсер обновляет данные. Можно пользоваться кэшем, список обновится позже."
     : `Загружено из кэша: ${state.houses.length} серий.`;
   renderSeriesOptions();
@@ -166,12 +188,13 @@ async function loadHouses() {
 }
 
 async function refresh() {
+  if (state.staticMode) return;
   refs.refresh.disabled = true;
   refs.status.textContent = "Запустил обновление данных...";
-  await fetch("/api/refresh", { method: "POST" });
+  await fetch("api/refresh", { method: "POST" });
 
   const timer = setInterval(async () => {
-    const response = await fetch("/api/status");
+    const response = await fetch("api/status");
     const status = await response.json();
     if (!status.running) {
       clearInterval(timer);

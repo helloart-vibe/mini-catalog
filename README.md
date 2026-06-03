@@ -42,6 +42,12 @@ node scripts/scrape.js --limit=60
 
 Если в системе есть `npm`, также работают команды `npm start` и `npm run scrape`.
 
+## GitHub Pages
+
+Сайт можно публиковать как статический GitHub Pages. Workflow `.github/workflows/pages.yml`
+копирует `public/` и `data/houses.json` в Pages-артефакт. На Pages приложение читает
+данные из `data/houses.json`; локально через `node server.js` оно продолжает использовать API.
+
 ## Настройки
 
 - `PORT` — порт сервера, по умолчанию `3000`.
