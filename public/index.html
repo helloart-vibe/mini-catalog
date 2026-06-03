@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Проекты Теремъ</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="search-panel" aria-label="Поиск и фильтры">
+        <div class="toolbar">
+          <label class="search">
+            <input id="searchInput" type="search" placeholder="Найти дом: серия, размер, комнаты" autocomplete="off" aria-label="Поиск" />
+          </label>
+          <label class="select">
+            <select id="seriesSelect" aria-label="Серия">
+              <option value="">Все серии</option>
+            </select>
+          </label>
+          <button class="icon-button" id="refreshButton" type="button" title="Обновить данные" aria-label="Обновить данные">
+            ↻
+          </button>
+        </div>
+      </section>
+
+      <section class="stats" aria-live="polite">
+        <div>
+          <strong id="countValue">0</strong>
+          <span>серий</span>
+        </div>
+        <div>
+          <strong id="variantValue">0</strong>
+          <span>проектов</span>
+        </div>
+        <div>
+          <strong id="updatedValue">-</strong>
+          <span>обновлено</span>
+        </div>
+      </section>
+
+      <section class="status" id="statusBox">Загрузка данных...</section>
+      <section class="grid" id="houseGrid" aria-label="Проекты домов"></section>
+    </main>
+
+    <template id="houseTemplate">
+      <article class="house">
+        <div class="house-head">
+          <div>
+            <p class="series"></p>
+            <h2></h2>
+            <div class="section-tags"></div>
+          </div>
+          <a class="source-link" target="_blank" rel="noreferrer">Сайт</a>
+        </div>
+        <div class="variants"></div>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
